@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Semantic tokens (HSL channels). Change values here — never in components.
+   Naming mirrors the brief: color.background.primary → --ds-color-background-primary
+   ========================================================================== */
+:root {
+  /* color.background */
+  --ds-color-background-primary: 40 36% 95%; /* warm beige canvas */
+  --ds-color-background-secondary: 38 30% 90%; /* deeper sand, section alt */
+  --ds-color-background-inverse: 196 30% 9%; /* ink */
+
+  /* color.text */
+  --ds-color-text-primary: 196 30% 9%; /* ink */
+  --ds-color-text-secondary: 196 12% 25%;
+  --ds-color-text-muted: 196 8% 37%;
+  --ds-color-text-inverse: 40 36% 95%;
+  --ds-color-text-inverse-muted: 40 12% 72%;
+
+  /* color.brand */
+  --ds-color-brand-primary: 183 64% 18%; /* deep teal */
+  --ds-color-brand-secondary: 178 44% 28%; /* lifted teal — hover, secondary */
+  --ds-color-brand-soft: 176 28% 87%; /* teal tint surface */
+  --ds-color-brand-on-inverse: 172 42% 72%; /* teal readable on ink */
+
+  /* color.accent */
+  --ds-color-accent: 16 60% 40%; /* clay */
+  --ds-color-accent-soft: 22 62% 89%;
+
+  /* color.border */
+  --ds-color-border-subtle: 38 22% 82%;
+  --ds-color-border-strong: 196 10% 46%;
+  --ds-color-border-inverse: 196 16% 22%;
+
+  /* color.surface */
+  --ds-color-surface-card: 42 50% 98%;
+  --ds-color-surface-inverse-card: 196 24% 13%;
+
+  /* color.state */
+  --ds-color-state-success: 152 50% 24%;
+  --ds-color-state-success-soft: 150 36% 89%;
+  --ds-color-state-warning: 32 85% 32%;
+  --ds-color-state-warning-soft: 40 80% 88%;
+  --ds-color-state-error: 4 66% 40%;
+  --ds-color-state-error-soft: 6 70% 93%;
+
+  /* elevation */
+  --elevation-card: 0 1px 2px hsl(var(--ds-color-text-primary) / 0.04),
+    0 10px 28px -18px hsl(var(--ds-color-text-primary) / 0.18);
+  --elevation-lift: 0 2px 4px hsl(var(--ds-color-text-primary) / 0.05),
+    0 28px 48px -24px hsl(var(--ds-color-brand-primary) / 0.32);
+
+  /* motion */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-reveal: 700ms;
+}
+
+/* Tailwind aliases → semantic tokens. Default palette removed on purpose. */
+@theme inline {
+  --color-*: initial;
+
+  --color-canvas: hsl(var(--ds-color-background-primary));
+  --color-canvas-alt: hsl(var(--ds-color-background-secondary));
+  --color-inverse: hsl(var(--ds-color-background-inverse));
+
+  --color-fg: hsl(var(--ds-color-text-primary));
+  --color-fg-secondary: hsl(var(--ds-color-text-secondary));
+  --color-fg-muted: hsl(var(--ds-color-text-muted));
+  --color-on-inverse: hsl(var(--ds-color-text-inverse));
+  --color-on-inverse-muted: hsl(var(--ds-color-text-inverse-muted));
+
+  --color-brand: hsl(var(--ds-color-brand-primary));
+  --color-brand-2: hsl(var(--ds-color-brand-secondary));
+  --color-brand-soft: hsl(var(--ds-color-brand-soft));
+  --color-brand-on-inverse: hsl(var(--ds-color-brand-on-inverse));
+
+  --color-accent: hsl(var(--ds-color-accent));
+  --color-accent-soft: hsl(var(--ds-color-accent-soft));
+
+  --color-line: hsl(var(--ds-color-border-subtle));
+  --color-line-strong: hsl(var(--ds-color-border-strong));
+  --color-line-inverse: hsl(var(--ds-color-border-inverse));
+
+  --color-card: hsl(var(--ds-color-surface-card));
+  --color-card-inverse: hsl(var(--ds-color-surface-inverse-card));
+
+  --color-success: hsl(var(--ds-color-state-success));
+  --color-success-soft: hsl(var(--ds-color-state-success-soft));
+  --color-warning: hsl(var(--ds-color-state-warning));
+  --color-warning-soft: hsl(var(--ds-color-state-warning-soft));
+  --color-error: hsl(var(--ds-color-state-error));
+  --color-error-soft: hsl(var(--ds-color-state-error-soft));
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: var(--elevation-card);
+  --shadow-lift: var(--elevation-lift);
+
+  --ease-soft: var(--motion-ease);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--ds-color-background-primary));
+    color: hsl(var(--ds-color-text-primary));
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: hsl(var(--ds-color-brand-primary));
+    color: hsl(var(--ds-color-text-inverse));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ds-color-brand-primary));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: hsl(var(--ds-color-brand-on-inverse));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY + LAYOUT PRIMITIVES
+   ========================================================================== */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .t-display {
+    font-size: clamp(2.6rem, 1.4rem + 5.6vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  .t-h1 {
+    font-size: clamp(2.3rem, 1.5rem + 3.8vw, 4.25rem);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    font-weight: 600;
+  }
+
+  .t-h2 {
+    font-size: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+  }
+
+  .t-h3 {
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .t-lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+  }
+
+  .t-small {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* Serif italic used for the one emphasised phrase in a heading */
+  .t-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-size: 1.06em;
+  }
+
+  .t-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .t-mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+  }
+
+  /* Placeholder slot pattern */
+  .slot-pattern {
+    background-color: hsl(var(--ds-color-background-secondary));
+    background-image: radial-gradient(hsl(var(--ds-color-border-strong) / 0.28) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  /* Card spotlight: follows the cursor inside a card */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 400ms var(--motion-ease);
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--ds-color-brand-soft) / 0.9),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   MOTION
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease),
+    transform var(--motion-reveal) var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.clarity-line path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 2200ms var(--motion-ease) 250ms forwards;
+}
+.clarity-line circle {
+  opacity: 0;
+  animation: pop-dot 500ms var(--motion-ease) 2200ms forwards;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 900ms linear infinite;
+}
+
+.parallax {
+  transform: translate3d(0, calc(var(--scroll-y, 0) * var(--parallax-speed, 0) * 1px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .clarity-line path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .clarity-line circle {
+    animation: none;
+    opacity: 1;
+  }
+  .parallax {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
