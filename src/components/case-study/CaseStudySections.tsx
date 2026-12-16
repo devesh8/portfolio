@@ -402,7 +402,7 @@ export function LearningsBlock({ project }: BlockProps) {
     { title: "Future scope", value: learnings.future, prompt: "What should be measured or built next." },
   ];
   return (
-    <ul className="grid gap-4 md:grid-cols-3">
+    <ul className="grid gap-4">
       {cards.map((card, index) => (
         <Reveal as="li" key={card.title} delay={index * 70}>
           <Panel className="h-full">

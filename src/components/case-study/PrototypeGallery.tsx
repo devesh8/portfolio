@@ -20,6 +20,7 @@ export function PrototypeGallery({ project }: { project: Project }) {
                   label={screen.label}
                   hint="1600 × 1000"
                   ratio="aspect-[16/10]"
+                  expandable
                 />
               </div>
               <figcaption className="mt-4">

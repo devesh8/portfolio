@@ -1,9 +1,13 @@
 import igniteCardImg from "@/assets/ignitere-card.jpg";
+import igniteCardActionsImg from "@/assets/ignitere-card-actions.jpg";
+import igniteFiltersImg from "@/assets/ignitere-filters.jpg";
 import igniteFlowImg from "@/assets/ignitere-flow.jpg";
 import igniteHeroImg from "@/assets/ignitere-hero.jpg";
 import igniteIaImg from "@/assets/ignitere-ia.jpg";
 import igniteJourneyImg from "@/assets/ignitere-journey.jpg";
+import igniteMarketingImg from "@/assets/ignitere-marketing.jpg";
 import ignitePreviewImg from "@/assets/ignitere-preview.png";
+import igniteWorkspaceImg from "@/assets/ignitere-workspace.jpg";
 import { TBA } from "../site";
 import type { Project } from "./types";
 
@@ -41,6 +45,8 @@ export const igniteRE: Project = {
     journey: igniteJourneyImg,
     ia: igniteIaImg,
     flow: igniteFlowImg,
+    prototype:
+      "https://embed.figma.com/proto/qkf9TikJBKWsH9eM9p6XZ0/IgniteRE-Prototype?node-id=1-13273&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&embed-host=share",
   },
 
   problem: {
@@ -343,16 +349,12 @@ export const igniteRE: Project = {
           "https://embed.figma.com/design/3qDLdYWBGQzjz4oRwhxstV/IgniteRE-Wireframes?node-id=0-1&embed-host=share",
         fullWidth: true,
       },
-      { name: "Design system", caption: `Components, styles, and locked brand elements. Caption: ${TBA}` },
-      { name: "Prototype", caption: `Interactive prototype used in testing. Caption: ${TBA}` },
       {
-        name: "Testing",
-        caption:
-          "Two rounds of moderated remote sessions with 12 agents, six per round, from novice to 10+ years of experience.",
-      },
-      {
-        name: "Iteration",
-        caption: `Findings from round one shaped round two. Specific changes: ${TBA}`,
+        name: "Design system",
+        caption: `Components, styles, and locked brand elements. Caption: ${TBA}`,
+        embedUrl:
+          "https://embed.figma.com/design/obsX0zXAmKRFx3roBzBFmH/IgniteRE-DS?node-id=0-1&embed-host=share",
+        fullWidth: true,
       },
     ],
     solution: [
@@ -400,30 +402,36 @@ export const igniteRE: Project = {
 
   screens: [
     {
-      label: "Template library",
+      label: "Marketing Page",
+      image: igniteMarketingImg,
       caption:
         "Navy header and navigation anchor the workspace. A white canvas keeps attention on the templates, and a gold bar marks the active section.",
     },
     {
       label: "Filters with counts",
+      image: igniteFiltersImg,
       caption:
         "Item counts beside every filter and upfront pricing remove guesswork before an agent commits to a template.",
     },
     {
-      label: "Three-zone workspace",
-      caption:
-        "Navigation left, five-column thumbnail grid centre, filters right. Lists, Orders, Cart, and Help stay at the top.",
-    },
-    {
       label: "Card actions and upload",
+      image: igniteCardActionsImg,
       caption:
         "Favourite and zoom on each card, one-click Clear on filters, and an inline Upload My Design option for custom print work.",
+    },
+    {
+      label: "Recipient Mapping",
+      image: igniteWorkspaceImg,
+      caption:
+        "Maps columns from an uploaded Excel sheet to mailing variables in the application for campaigns, with a live preview beside each field.",
     },
   ],
 
   learnings: {
-    learned: TBA,
-    improve: TBA,
+    learned:
+      "Non-designer agents actually felt anxious with too much creative freedom. Locking brand layouts with simple text/image swaps and live previews eliminated their fear of looking off-brand far better than a complex editor would have.",
+    improve:
+      "Expand lightweight Favorites into shared team/brokerage template kits so Transaction Coordinators can launch approved assets faster on an agent's behalf, and elevate the visual polish and print-finish previews of core collateral (like business cards and postcards) to better compete with specialty print vendors.",
     future:
       "Validate 6-month repeat campaign retention, and attribute IgniteRE marketing assets directly to closed-deal conversions.",
   },

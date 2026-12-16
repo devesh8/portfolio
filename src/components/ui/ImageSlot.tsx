@@ -15,6 +15,8 @@ interface ImageSlotProps {
   /** Tailwind aspect class */
   ratio?: string;
   kind?: "image" | "video" | "diagram";
+  /** Allow clicking the image to open the full-screen zoomable preview. Defaults to true for diagrams. */
+  expandable?: boolean;
   className?: string;
   rounded?: string;
 }
@@ -32,9 +34,11 @@ export function ImageSlot({
   hint,
   ratio = "aspect-[16/10]",
   kind = "image",
+  expandable,
   className,
   rounded = "rounded-2xl",
 }: ImageSlotProps) {
+  const isExpandable = expandable ?? kind === "diagram";
   const [open, setOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -118,7 +122,7 @@ export function ImageSlot({
   };
 
   if (src) {
-    if (kind === "diagram") {
+    if (isExpandable) {
       return (
         <>
           <button
@@ -127,11 +131,18 @@ export function ImageSlot({
             aria-label={`View ${alt} in full screen`}
             className={cn(
               "group relative block w-full cursor-zoom-in overflow-hidden border border-line bg-card text-left transition hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              kind !== "diagram" && ratio,
               rounded,
               className,
             )}
           >
-            <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className={kind === "diagram" ? "block h-auto w-full" : "h-full w-full object-cover object-top"}
+            />
             <span
               aria-hidden
               className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-card/90 px-3 py-1.5 text-xs font-medium text-fg shadow-card backdrop-blur-sm transition-transform duration-300 ease-soft group-hover:scale-105"
