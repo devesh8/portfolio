@@ -287,16 +287,33 @@ export function WorkshopBlock({ project }: BlockProps) {
     <>
       <ol className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3">
         {engineering.stages.map((stage, index) => (
-          <Reveal as="li" key={stage.name} delay={(index % 3) * 70}>
+          <Reveal
+            as="li"
+            key={stage.name}
+            delay={(index % 3) * 70}
+            className={stage.fullWidth ? "sm:col-span-2 xl:col-span-3" : undefined}
+          >
             <figure>
-              <ImageSlot
-                src={stage.image}
-                alt={`${name}: ${stage.name.toLowerCase()} artefact`}
-                label={stage.name}
-                hint="1600 × 1200"
-                ratio="aspect-[4/3]"
-                kind={stage.name === "Prototype" ? "video" : "image"}
-              />
+              {stage.embedUrl ? (
+                <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line bg-card shadow-card">
+                  <iframe
+                    src={stage.embedUrl}
+                    title={`${name}: ${stage.name.toLowerCase()} artefact`}
+                    allowFullScreen
+                    loading="lazy"
+                    className="h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <ImageSlot
+                  src={stage.image}
+                  alt={`${name}: ${stage.name.toLowerCase()} artefact`}
+                  label={stage.name}
+                  hint="1600 × 1200"
+                  ratio="aspect-[4/3]"
+                  kind={stage.name === "Prototype" ? "video" : stage.fullWidth ? "diagram" : "image"}
+                />
+              )}
               <figcaption className="mt-4">
                 <p className="flex items-baseline gap-3 font-semibold tracking-tight text-fg">
                   <span aria-hidden className="t-mono text-accent">

@@ -1,4 +1,6 @@
-import { Film, Image as ImageIcon, Workflow } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { createPortal } from "react-dom";
+import { Film, Image as ImageIcon, Maximize2, RotateCcw, Workflow, X, ZoomIn, ZoomOut } from "lucide-react";
 import { TBA } from "@/data/site";
 import { cn } from "@/utils/cn";
 
@@ -33,12 +35,204 @@ export function ImageSlot({
   className,
   rounded = "rounded-2xl",
 }: ImageSlotProps) {
+  const [open, setOpen] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const dragOrigin = useRef({ pointerX: 0, pointerY: 0, startX: 0, startY: 0 });
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  const resetView = useCallback(() => {
+    setScale(1);
+    setOffset({ x: 0, y: 0 });
+  }, []);
+
+  const clampScale = (next: number) => Math.min(4, Math.max(1, Number(next.toFixed(2))));
+
+  const updateScale = useCallback((next: number | ((prev: number) => number)) => {
+    setScale((prev) => {
+      const raw = typeof next === "function" ? next(prev) : next;
+      const clamped = clampScale(raw);
+      if (clamped === 1) setOffset({ x: 0, y: 0 });
+      return clamped;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    resetView();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key === "+" || event.key === "=") updateScale((s) => s + 0.5);
+      if (event.key === "-") updateScale((s) => s - 0.5);
+      if (event.key === "0") resetView();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    const dialogEl = dialogRef.current;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const step = Math.sign(-event.deltaY) * Math.min(0.35, Math.max(0.1, Math.abs(event.deltaY) * 0.0025));
+      if (step !== 0) updateScale((s) => s + step);
+    };
+    dialogEl?.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      dialogEl?.removeEventListener("wheel", onWheel);
+    };
+  }, [open, resetView, updateScale]);
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (scale <= 1) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+    dragOrigin.current = {
+      pointerX: event.clientX,
+      pointerY: event.clientY,
+      startX: offset.x,
+      startY: offset.y,
+    };
+  };
+
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragging || scale <= 1) return;
+    setOffset({
+      x: dragOrigin.current.startX + (event.clientX - dragOrigin.current.pointerX),
+      y: dragOrigin.current.startY + (event.clientY - dragOrigin.current.pointerY),
+    });
+  };
+
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setDragging(false);
+  };
+
   if (src) {
     if (kind === "diagram") {
       return (
-        <div className={cn("overflow-hidden border border-line bg-card", rounded, className)}>
-          <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
-        </div>
+        <>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`View ${alt} in full screen`}
+            className={cn(
+              "group relative block w-full cursor-zoom-in overflow-hidden border border-line bg-card text-left transition hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              rounded,
+              className,
+            )}
+          >
+            <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-card/90 px-3 py-1.5 text-xs font-medium text-fg shadow-card backdrop-blur-sm transition-transform duration-300 ease-soft group-hover:scale-105"
+            >
+              <Maximize2 className="size-3.5 text-brand" strokeWidth={1.75} />
+              Expand
+            </span>
+          </button>
+
+          {open &&
+            createPortal(
+              <div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label={alt}
+                onClick={() => setOpen(false)}
+                className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-inverse/90 p-4 backdrop-blur-sm sm:p-8"
+              >
+                {/* Top-right controls: zoom & close */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="fixed top-4 right-4 z-[101] flex items-center gap-1.5 rounded-full border border-line bg-card/95 p-1.5 shadow-lift backdrop-blur-md sm:top-6 sm:right-6"
+                >
+                  <button
+                    type="button"
+                    onClick={() => updateScale(scale - 0.5)}
+                    disabled={scale <= 1}
+                    aria-label="Zoom out"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full text-fg transition hover:bg-canvas-alt disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ZoomOut aria-hidden className="size-4" strokeWidth={2} />
+                  </button>
+                  <span className="t-mono min-w-12 text-center text-xs text-fg-secondary">
+                    {Math.round(scale * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => updateScale(scale + 0.5)}
+                    disabled={scale >= 4}
+                    aria-label="Zoom in"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full text-fg transition hover:bg-canvas-alt disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ZoomIn aria-hidden className="size-4" strokeWidth={2} />
+                  </button>
+                  {scale > 1 && (
+                    <button
+                      type="button"
+                      onClick={resetView}
+                      aria-label="Reset zoom"
+                      className="flex size-9 cursor-pointer items-center justify-center rounded-full text-fg transition hover:bg-canvas-alt"
+                    >
+                      <RotateCcw aria-hidden className="size-4" strokeWidth={2} />
+                    </button>
+                  )}
+                  <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="Close image preview"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full text-fg transition hover:bg-canvas-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    <X aria-hidden className="size-4" strokeWidth={2} />
+                  </button>
+                </div>
+
+                {/* Zoomable & pannable canvas */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  onDoubleClick={() => updateScale(scale > 1 ? 1 : 2.25)}
+                  onPointerDown={onPointerDown}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={onPointerUp}
+                  onPointerCancel={onPointerUp}
+                  className={cn(
+                    "relative flex max-h-[88vh] max-w-[94vw] items-center justify-center select-none touch-none",
+                    scale > 1 ? (dragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
+                  )}
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    draggable={false}
+                    style={{
+                      transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+                    }}
+                    className={cn(
+                      "max-h-[88vh] max-w-[94vw] rounded-2xl bg-card object-contain shadow-lift",
+                      !dragging && "transition-transform duration-150 ease-out",
+                    )}
+                  />
+                </div>
+
+                <p className="t-mono pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-line bg-card/90 px-3.5 py-1.5 text-xs text-fg-muted shadow-card backdrop-blur-sm">
+                  {scale > 1 ? "Drag to pan · Scroll or double-click to zoom" : "Scroll or double-click to zoom · Esc to close"}
+                </p>
+              </div>,
+              document.body,
+            )}
+        </>
       );
     }
     return (

@@ -94,7 +94,7 @@ export interface Project {
   };
 
   engineering: {
-    stages: { name: string; caption: string; image?: string }[];
+    stages: { name: string; caption: string; image?: string; embedUrl?: string; fullWidth?: boolean }[];
     solution: string[];
   };
 

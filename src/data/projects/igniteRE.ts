@@ -329,8 +329,20 @@ export const igniteRE: Project = {
 
   engineering: {
     stages: [
-      { name: "Ideation", caption: `Early concepts and sketches. Caption: ${TBA}` },
-      { name: "Wireframes", caption: `Low-fidelity structure of key flows. Caption: ${TBA}` },
+      {
+        name: "Ideation",
+        caption: `Early concepts and sketches. Caption: ${TBA}`,
+        embedUrl:
+          "https://embed.figma.com/board/pQZV9Mf14TUpUTEPH99ZO9/IgniteRE-Discussions?node-id=0-1&embed-host=share",
+        fullWidth: true,
+      },
+      {
+        name: "Wireframes",
+        caption: `Low-fidelity structure of key flows. Caption: ${TBA}`,
+        embedUrl:
+          "https://embed.figma.com/design/3qDLdYWBGQzjz4oRwhxstV/IgniteRE-Wireframes?node-id=0-1&embed-host=share",
+        fullWidth: true,
+      },
       { name: "Design system", caption: `Components, styles, and locked brand elements. Caption: ${TBA}` },
       { name: "Prototype", caption: `Interactive prototype used in testing. Caption: ${TBA}` },
       {
