@@ -1,4 +1,7 @@
-import valueMatrixPreviewImg from "@/assets/valuematrix-preview.png";
+import valueMatrixFlowImg from "@/assets/valuematrix-flow.svg";
+import valueMatrixHeroImg from "@/assets/valuematrix-hero.jpg";
+import valueMatrixIaImg from "@/assets/valuematrix-ia.jpg";
+import valueMatrixJourneyImg from "@/assets/valuematrix-journey.jpg";
 import { TBA } from "../site";
 import type { Project } from "./types";
 
@@ -29,7 +32,10 @@ export const valueMatrix: Project = {
   ],
 
   media: {
-    hero: valueMatrixPreviewImg,
+    hero: valueMatrixHeroImg,
+    journey: valueMatrixJourneyImg,
+    ia: valueMatrixIaImg,
+    flow: valueMatrixFlowImg,
   },
 
   problem: {
@@ -328,8 +334,20 @@ export const valueMatrix: Project = {
 
   engineering: {
     stages: [
-      { name: "Ideation", caption: `Early concepts and sketches. Caption: ${TBA}` },
-      { name: "Wireframes", caption: `Low-fidelity structure of key flows. Caption: ${TBA}` },
+      {
+        name: "Ideation",
+        caption: `Early concepts and sketches. Caption: ${TBA}`,
+        embedUrl:
+          "https://embed.figma.com/board/2NcIQJHC1exvRXXLZqpo9L/ValueMatrix-Discussions?node-id=0-1&embed-host=share",
+        fullWidth: true,
+      },
+      {
+        name: "Wireframes",
+        caption: `Low-fidelity structure of key flows. Caption: ${TBA}`,
+        embedUrl:
+          "https://embed.figma.com/design/Ga6CDD1oNmrdLuB6GZu49k/ValueMatrix---Wireframes?node-id=5-2111&embed-host=share&hide-ui=1",
+        fullWidth: true,
+      },
       {
         name: "Design system",
         caption: "A scalable design system keeps the UI consistent across web and data-heavy modules.",

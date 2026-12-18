@@ -1,0 +1,264 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750.95 3217.53" width="750.95" height="3217.53" id="m1615ac__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge--dotted .m-path,.mercat .m-edge--dotted{stroke-dasharray:2 3}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .m-rt-bold{font-weight:700}.mercat .m-rt-regular{font-weight:400}</style>
+  <style data-mercat-style="theme-light">#m1615ac__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#m1615ac__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#m1615ac__root .m-edge--dotted .m-path{stroke-dasharray:3 3}</style>
+  <style data-mercat-style="diagram">#m1615ac__root .m-s0 .m-shape,#m1615ac__root .m-s0 .m-path{fill:#1e293b;stroke:#0f172a}#m1615ac__root .m-s0 .m-label,#m1615ac__root .m-s0.m-label{fill:#ffffff}#m1615ac__root .m-s1 .m-shape,#m1615ac__root .m-s1 .m-path{fill:#eff6ff;stroke:#3b82f6}#m1615ac__root .m-s1 .m-label,#m1615ac__root .m-s1.m-label{fill:#1e3a8a}#m1615ac__root .m-s2 .m-shape,#m1615ac__root .m-s2 .m-path{fill:#f3e8ff;stroke:#a855f7;stroke-dasharray:5,5}#m1615ac__root .m-s2 .m-label,#m1615ac__root .m-s2.m-label{fill:#581c87}#m1615ac__root .m-s3 .m-shape,#m1615ac__root .m-s3 .m-path{fill:#fefce8;stroke:#b08606}#m1615ac__root .m-s3 .m-label,#m1615ac__root .m-s3.m-label{fill:#713f12}#m1615ac__root .m-s4 .m-shape,#m1615ac__root .m-s4 .m-path{fill:#fef2f2;stroke:#ef4444}#m1615ac__root .m-s4 .m-label,#m1615ac__root .m-s4.m-label{fill:#7f1d1d}#m1615ac__root.dark .m-s0 .m-shape,#m1615ac__root.dark .m-s0 .m-path{stroke:#4367bc}#m1615ac__root.dark .m-s1 .m-shape,#m1615ac__root.dark .m-s1 .m-path{fill:#09366f}#m1615ac__root.dark .m-s1 .m-label,#m1615ac__root.dark .m-s1.m-label{fill:#f1f1f1}#m1615ac__root.dark .m-s2 .m-shape,#m1615ac__root.dark .m-s2 .m-path{fill:#39096e}#m1615ac__root.dark .m-s2 .m-label,#m1615ac__root.dark .m-s2.m-label{fill:#f1f1f1}#m1615ac__root.dark .m-s3 .m-shape,#m1615ac__root.dark .m-s3 .m-path{fill:#69610d;stroke:#eab308}#m1615ac__root.dark .m-s3 .m-label,#m1615ac__root.dark .m-s3.m-label{fill:#f1f1f1}#m1615ac__root.dark .m-s4 .m-shape,#m1615ac__root.dark .m-s4 .m-path{fill:#681010}#m1615ac__root.dark .m-s4 .m-label,#m1615ac__root.dark .m-s4.m-label{fill:#f1f1f1}</style>
+  <g class="mercat mercat-flowchart" transform="translate(-78.85, -35)">
+    <defs>
+      <marker id="m1615ac__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-edge" id="m1615ac__edge__Start__Landing__0" data-role="connector">
+      <path d="M 328.69 86.9 L 328.69 145.55" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Landing__AIParse__0" data-role="connector">
+      <path d="M 328.69 217.6 L 328.69 276.25" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__AIParse__AutoReject__0" data-role="connector">
+      <path d="M 228.75 331.4 L 228.75 450.05" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__AIParse__MagicLink__0" data-role="connector">
+      <path d="M 375.4 331.4 L 375.4 450.05" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__MagicLink__Consent__0" data-role="connector">
+      <path d="M 430.37 505.2 L 430.37 563.85" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Consent__AccGate__0" data-role="connector">
+      <path d="M 430.37 635.9 L 430.37 694.55" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__AccGate__AltFlow__0" data-role="connector">
+      <path d="M 539.39 751.39 L 549.39 751.39 Q 555.39 751.39, 555.39 757.39 L 555.39 836.88 Q 555.39 842.88, 549.39 842.88 L 545.39 842.88 Q 539.39 842.88, 539.39 848.88 L 539.39 941.14" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__AccGate__DeviceCheck__0" data-role="connector">
+      <path d="M 321.34 751.39 L 311.34 751.39 Q 305.34 751.39, 305.34 757.39 L 305.34 836.88 Q 305.34 842.88, 311.34 842.88 L 370.83 842.88 Q 376.83 842.88, 376.83 848.88 L 376.83 953.62" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__DeviceCheck__MobileGate__0" data-role="connector">
+      <path d="M 311.55 1011.9 L 311.55 1130.55" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__MobileGate__Sandbox__0" data-role="connector">
+      <path d="M 234.45 1202.6 L 234.45 1321.25" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__DeviceCheck__Sandbox__0" data-role="connector">
+      <path d="M 410.37 969.39 L 420.37 969.39 Q 426.37 969.39, 426.37 975.39 L 426.37 1041.9 Q 426.37 1047.9, 420.37 1047.9 L 376.96 1047.9 Q 370.96 1047.9, 370.96 1053.9 L 370.96 1197.25 Q 370.96 1203.25, 364.96 1203.25 L 310.24 1203.25 Q 304.24 1203.25, 304.24 1209.25 L 304.24 1321.25" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Sandbox__Game__0" data-role="connector">
+      <path d="M 269.34 1376.4 L 269.34 1406.4 Q 269.34 1412.4, 275.34 1412.4 L 418.88 1412.4 Q 424.88 1412.4, 424.88 1418.4 L 424.88 1435.05" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__AltFlow__Game__0" data-role="connector">
+      <path d="M 580.41 996.29 L 580.41 1457.3 Q 580.41 1463.3, 574.41 1463.3 L 565.58 1463.3" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Game__PauseCheck__0" data-role="connector">
+      <path d="M 424.88 1490.2 L 424.88 1548.85" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__PauseCheck__AutoSave__0" data-role="connector">
+      <path d="M 326.42 1603.14 L 316.42 1603.14 Q 310.42 1603.14, 310.42 1609.14 L 310.42 1686.08 Q 310.42 1692.08, 316.42 1692.08 L 320.42 1692.08 Q 326.42 1692.08, 326.42 1698.08 L 326.42 1774.73" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge m-edge--dotted" id="m1615ac__edge__AutoSave__Game__0" data-role="connector">
+      <path d="M 146.19 1802.98 L 132.19 1802.98 Q 126.19 1802.98, 126.19 1796.98 L 126.19 1469.3 Q 126.19 1463.3, 132.19 1463.3 L 284.17 1463.3" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__PauseCheck__DigitalTwin__0" data-role="connector">
+      <path d="M 523.33 1603.14 L 533.33 1603.14 Q 539.33 1603.14, 539.33 1609.14 L 539.33 1686.08 Q 539.33 1692.08, 533.33 1692.08 L 529.33 1692.08 Q 523.33 1692.08, 523.33 1698.08 L 523.33 1774.73" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__DigitalTwin__Reciprocity__0" data-role="connector">
+      <path d="M 554.82 1829.88 L 554.82 1888.53" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Reciprocity__Sched__0" data-role="connector">
+      <path d="M 554.82 1960.58 L 554.82 2019.23" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Sched__PreFlight__0" data-role="connector">
+      <path d="M 554.82 2074.38 L 554.82 2133.03" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__PreFlight__VideoInt__0" data-role="connector">
+      <path d="M 554.82 2188.18 L 554.82 2246.83" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__VideoInt__TechGlitch__0" data-role="connector">
+      <path d="M 554.82 2318.88 L 554.82 2377.53" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__TechGlitch__ReRecord__0" data-role="connector">
+      <path d="M 660 2433.45 L 670 2433.45 Q 676 2433.45, 676 2439.45 L 676 2518.01 Q 676 2524.01, 670 2524.01 L 666 2524.01 Q 660 2524.01, 660 2530.01 L 660 2615.11" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__ReRecord__VideoInt__0" data-role="connector">
+      <path d="M 794.8 2643.36 L 808.8 2643.36 Q 814.8 2643.36, 814.8 2637.36 L 814.8 2289.53 Q 814.8 2283.53, 808.8 2283.53 L 668.13 2283.53" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__TechGlitch__Multimodal__0" data-role="connector">
+      <path d="M 449.64 2433.45 L 439.64 2433.45 Q 433.64 2433.45, 433.64 2439.45 L 433.64 2518.01 Q 433.64 2524.01, 439.64 2524.01 L 443.64 2524.01 Q 449.64 2524.01, 449.64 2530.01 L 449.64 2606.66" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Multimodal__Tracker__0" data-role="connector">
+      <path d="M 392.67 2678.71 L 392.67 2737.36" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Tracker__Outcome__0" data-role="connector">
+      <path d="M 392.67 2792.51 L 392.67 2851.16" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Outcome__Offer__0" data-role="connector">
+      <path d="M 311.75 2901.22 L 301.75 2901.22 Q 295.75 2901.22, 295.75 2907.22 L 295.75 2979.93 Q 295.75 2985.93, 301.75 2985.93 L 305.75 2985.93 Q 311.75 2985.93, 311.75 2991.93 L 311.75 3085.48" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__Outcome__PoolMatch__0" data-role="connector">
+      <path d="M 473.59 2901.22 L 483.59 2901.22 Q 489.59 2901.22, 489.59 2907.22 L 489.59 2979.93 Q 489.59 2985.93, 483.59 2985.93 L 479.59 2985.93 Q 473.59 2985.93, 473.59 2991.93 L 473.59 3068.58" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m1615ac__edge__PoolMatch__End__0" data-role="connector">
+      <path d="M 489.26 3140.63 L 489.26 3199.28" class="m-path" marker-end="url(#m1615ac__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--stadium m-s0" id="m1615ac__node__Start" data-role="vertex">
+      <rect x="233.77" y="50" width="189.84" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="328.69" y="68.45" class="m-label t-label" text-anchor="middle">Candidate Clicks Job Link</text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Landing" data-role="vertex">
+      <rect x="200.96" y="146.9" width="255.45" height="70.7" class="m-shape"/>
+      <text x="328.69" y="182.25" class="m-label t-label" text-anchor="middle"><tspan x="328.69" dy="-16.9px" class="m-rt-bold">1. Job Landing &amp; Frictionless Apply</tspan><tspan x="328.69" dy="16.9px" class="m-rt-regular">Resume upload / LinkedIn parse</tspan><tspan x="328.69" dy="16.9px" class="m-rt-regular">No password required</tspan></text>
+    </g>
+    <g class="m-node m-node--parallelogram m-s2" id="m1615ac__node__AIParse" data-role="vertex">
+      <polygon points="222.18,277.6 480.83,277.6 435.19,331.4 176.54,331.4" class="m-shape"/>
+      <text x="328.69" y="304.5" class="m-label t-label" text-anchor="middle"><tspan x="328.69" dy="-8.45px" class="m-rt-bold">AI Pre-Screen Engine</tspan><tspan x="328.69" dy="16.9px" class="m-rt-regular">Baseline skill match &amp; fraud check</tspan></text>
+    </g>
+    <g class="m-node m-node--stadium m-s0" id="m1615ac__node__AutoReject" data-role="vertex">
+      <rect x="93.85" y="451.4" width="163.36" height="53.8" rx="26.9" ry="26.9" class="m-shape"/>
+      <text x="175.53" y="478.3" class="m-label t-label" text-anchor="middle"><tspan x="175.53" dy="-8.45px">Polite Rejection +</tspan><tspan x="175.53" dy="16.9px">Talent Pool Opt-In</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__MagicLink" data-role="vertex">
+      <rect x="297.21" y="451.4" width="266.31" height="53.8" class="m-shape"/>
+      <text x="430.37" y="478.3" class="m-label t-label" text-anchor="middle"><tspan x="430.37" dy="-8.45px" class="m-rt-bold">Magic Link Invite</tspan><tspan x="430.37" dy="16.9px" class="m-rt-regular">Email/SMS prompt with time estimate</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Consent" data-role="vertex">
+      <rect x="307.64" y="565.2" width="245.45" height="70.7" class="m-shape"/>
+      <text x="430.37" y="600.55" class="m-label t-label" text-anchor="middle"><tspan x="430.37" dy="-16.9px" class="m-rt-bold">2. Transparency &amp; Consent Modal</tspan><tspan x="430.37" dy="16.9px" class="m-rt-regular">Plain-language AI telemetry notice</tspan><tspan x="430.37" dy="16.9px" class="m-rt-regular">Granular camera/mic toggles</tspan></text>
+    </g>
+    <g class="m-node m-node--diamond m-s3" id="m1615ac__node__AccGate" data-role="vertex">
+      <polygon points="430.37,695.9 539.39,751.39 430.37,806.88 321.34,751.39" class="m-shape"/>
+      <text x="430.37" y="751.39" class="m-label t-label" text-anchor="middle"><tspan x="430.37" dy="-8.45px">Needs Standard /</tspan><tspan x="430.37" dy="16.9px">Accessible Path?</tspan></text>
+    </g>
+    <g class="m-node m-node--diamond m-s3" id="m1615ac__node__DeviceCheck" data-role="vertex">
+      <polygon points="311.55,926.88 410.37,969.39 311.55,1011.9 212.73,969.39" class="m-shape"/>
+      <text x="311.55" y="969.39" class="m-label t-label" text-anchor="middle">Desktop Device?</text>
+    </g>
+    <g class="m-node m-node--rect m-s4" id="m1615ac__node__AltFlow" data-role="vertex">
+      <rect x="450.37" y="942.49" width="260.09" height="53.8" class="m-shape"/>
+      <text x="580.41" y="969.39" class="m-label t-label" text-anchor="middle"><tspan x="580.41" dy="-8.45px" class="m-rt-bold">Standard Assessment Route</tspan><tspan x="580.41" dy="16.9px" class="m-rt-regular">Biometric/telemetry scoring disabled</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s4" id="m1615ac__node__MobileGate" data-role="vertex">
+      <rect x="128.32" y="1131.9" width="197.64" height="70.7" class="m-shape"/>
+      <text x="227.14" y="1167.25" class="m-label t-label" text-anchor="middle"><tspan x="227.14" dy="-16.9px" class="m-rt-bold">Device Switch Prompt</tspan><tspan x="227.14" dy="16.9px" class="m-rt-regular">Send magic link to desktop</tspan><tspan x="227.14" dy="16.9px" class="m-rt-regular">or normalize touch scoring</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Sandbox" data-role="vertex">
+      <rect x="152.66" y="1322.6" width="233.36" height="53.8" class="m-shape"/>
+      <text x="269.34" y="1349.5" class="m-label t-label" text-anchor="middle"><tspan x="269.34" dy="-8.45px" class="m-rt-bold">3. Interactive Practice Sandbox</tspan><tspan x="269.34" dy="16.9px" class="m-rt-regular">Untimed tutorial to lower anxiety</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Game" data-role="vertex">
+      <rect x="285.52" y="1436.4" width="278.7" height="53.8" class="m-shape"/>
+      <text x="424.88" y="1463.3" class="m-label t-label" text-anchor="middle"><tspan x="424.88" dy="-8.45px" class="m-rt-bold">Gamified Cognitive &amp; Behavioral Tasks</tspan><tspan x="424.88" dy="16.9px" class="m-rt-regular">Distraction-free full-screen canvas</tspan></text>
+    </g>
+    <g class="m-node m-node--diamond m-s3" id="m1615ac__node__PauseCheck" data-role="vertex">
+      <polygon points="424.88,1550.2 523.33,1603.14 424.88,1656.08 326.42,1603.14" class="m-shape"/>
+      <text x="424.88" y="1603.14" class="m-label t-label" text-anchor="middle"><tspan x="424.88" dy="-8.45px">Candidate</tspan><tspan x="424.88" dy="16.9px">Pauses/Drops?</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s4" id="m1615ac__node__AutoSave" data-role="vertex">
+      <rect x="146.19" y="1776.08" width="219.89" height="53.8" class="m-shape"/>
+      <text x="256.13" y="1802.98" class="m-label t-label" text-anchor="middle"><tspan x="256.13" dy="-8.45px" class="m-rt-bold">Auto-Save State</tspan><tspan x="256.13" dy="16.9px" class="m-rt-regular">24h resume reminder via email</tspan></text>
+    </g>
+    <g class="m-node m-node--parallelogram m-s2" id="m1615ac__node__DigitalTwin" data-role="vertex">
+      <polygon points="450.7,1776.08 703.56,1776.08 658.94,1829.88 406.08,1829.88" class="m-shape"/>
+      <text x="554.82" y="1802.98" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-8.45px" class="m-rt-bold">Digital Twin Synthesis</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Psychometrics + culture fit score</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Reciprocity" data-role="vertex">
+      <rect x="429.56" y="1889.88" width="250.53" height="70.7" class="m-shape"/>
+      <text x="554.82" y="1925.23" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-16.9px" class="m-rt-bold">4. Instant Value-Exchange Reward</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Candidate unlocks personalized</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Work-Style &amp; Strengths Snapshot</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Sched" data-role="vertex">
+      <rect x="436.93" y="2020.58" width="235.79" height="53.8" class="m-shape"/>
+      <text x="554.82" y="2047.48" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-8.45px" class="m-rt-bold">Self-Service Interview Slot</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Async video or live calendar sync</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__PreFlight" data-role="vertex">
+      <rect x="443.73" y="2134.38" width="222.19" height="53.8" class="m-shape"/>
+      <text x="554.82" y="2161.28" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-8.45px" class="m-rt-bold">Pre-Flight Hardware Check</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Lighting, mic, &amp; bandwidth test</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__VideoInt" data-role="vertex">
+      <rect x="442.86" y="2248.18" width="223.92" height="70.7" class="m-shape"/>
+      <text x="554.82" y="2283.53" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-16.9px" class="m-rt-bold">5. AI-Assisted Video Interview</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Prompt cards + thinking timer</tspan><tspan x="554.82" dy="16.9px" class="m-rt-regular">Clear 'Recording Active' badge</tspan></text>
+    </g>
+    <g class="m-node m-node--diamond m-s3" id="m1615ac__node__TechGlitch" data-role="vertex">
+      <polygon points="554.82,2378.88 660,2433.45 554.82,2488.01 449.64,2433.45" class="m-shape"/>
+      <text x="554.82" y="2433.45" class="m-label t-label" text-anchor="middle"><tspan x="554.82" dy="-8.45px">Network Drop or</tspan><tspan x="554.82" dy="16.9px">Glitch?</tspan></text>
+    </g>
+    <g class="m-node m-node--parallelogram m-s2" id="m1615ac__node__Multimodal" data-role="vertex">
+      <polygon points="293.16,2608.01 534.82,2608.01 492.18,2678.71 250.52,2678.71" class="m-shape"/>
+      <text x="392.67" y="2643.36" class="m-label t-label" text-anchor="middle"><tspan x="392.67" dy="-16.9px" class="m-rt-bold">Multimodal Scoring</tspan><tspan x="392.67" dy="16.9px" class="m-rt-regular">NLP, voice &amp; demeanor insights</tspan><tspan x="392.67" dy="16.9px" class="m-rt-regular">sent to recruiter dashboard</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s4" id="m1615ac__node__ReRecord" data-role="vertex">
+      <rect x="574.82" y="2616.46" width="219.98" height="53.8" class="m-shape"/>
+      <text x="684.81" y="2643.36" class="m-label t-label" text-anchor="middle"><tspan x="684.81" dy="-8.45px" class="m-rt-bold">1-Click Re-Record Safety Net</tspan><tspan x="684.81" dy="16.9px" class="m-rt-regular">Max 1 retry per question</tspan></text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__Tracker" data-role="vertex">
+      <rect x="294.22" y="2738.71" width="196.91" height="53.8" class="m-shape"/>
+      <text x="392.67" y="2765.61" class="m-label t-label" text-anchor="middle"><tspan x="392.67" dy="-8.45px" class="m-rt-bold">6. Live Status Tracker</tspan><tspan x="392.67" dy="16.9px" class="m-rt-regular">Transparent stage updates</tspan></text>
+    </g>
+    <g class="m-node m-node--diamond m-s3" id="m1615ac__node__Outcome" data-role="vertex">
+      <polygon points="392.67,2852.51 473.59,2901.22 392.67,2949.93 311.75,2901.22" class="m-shape"/>
+      <text x="392.67" y="2901.22" class="m-label t-label" text-anchor="middle"><tspan x="392.67" dy="-8.45px">Final Hiring</tspan><tspan x="392.67" dy="16.9px">Decision</tspan></text>
+    </g>
+    <g class="m-node m-node--stadium m-s0" id="m1615ac__node__Offer" data-role="vertex">
+      <rect x="192.97" y="3086.83" width="153.19" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="269.56" y="3105.28" class="m-label t-label" text-anchor="middle">Offer &amp; Onboarding</text>
+    </g>
+    <g class="m-node m-node--rect m-s1" id="m1615ac__node__PoolMatch" data-role="vertex">
+      <rect x="386.16" y="3069.93" width="206.21" height="70.7" class="m-shape"/>
+      <text x="489.26" y="3105.28" class="m-label t-label" text-anchor="middle"><tspan x="489.26" dy="-16.9px" class="m-rt-bold">Reusable Talent Profile</tspan><tspan x="489.26" dy="16.9px" class="m-rt-regular">1-click match to future roles</tspan><tspan x="489.26" dy="16.9px" class="m-rt-regular">without retaking tests</tspan></text>
+    </g>
+    <g class="m-node m-node--stadium m-s0" id="m1615ac__node__End" data-role="vertex">
+      <rect x="417.23" y="3200.63" width="144.07" height="36.9" rx="18.45" ry="18.45" class="m-shape"/>
+      <text x="489.26" y="3219.08" class="m-label t-label" text-anchor="middle">Journey Complete</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="180.08" y="380.25" width="97.34" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="228.75" y="391.4" class="m-label t-edge" text-anchor="middle">Below Threshold</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="346.22" y="380.25" width="58.37" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="375.4" y="391.4" class="m-label t-edge" text-anchor="middle">Qualified</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="523.79" y="881.54" width="31.21" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="539.39" y="892.69" class="m-label t-edge" text-anchor="middle">Yes</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="363.58" y="887.78" width="26.51" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="376.83" y="898.93" class="m-label t-edge" text-anchor="middle">No</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="263.25" y="1060.75" width="96.6" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="311.55" y="1071.9" class="m-label t-edge" text-anchor="middle">Mobile Detected</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="259.14" y="1251.78" width="90.19" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="304.24" y="1262.93" class="m-label t-edge" text-anchor="middle">Desktop Ready</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="282.82" y="1636.46" width="31.21" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="298.42" y="1647.61" class="m-label t-edge" text-anchor="middle">Yes</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="96.43" y="1621.99" width="59.51" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="126.19" y="1633.14" class="m-label t-edge" text-anchor="middle">Resumes</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="537.48" y="1636.46" width="67.69" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="571.33" y="1647.61" class="m-label t-edge" text-anchor="middle">Completes</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="644.4" y="2559.09" width="31.21" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="660" y="2570.24" class="m-label t-edge" text-anchor="middle">Yes</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="409.22" y="2554.86" width="80.85" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="449.64" y="2566.01" class="m-label t-edge" text-anchor="middle">Clean Submit</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="291.97" y="3025.23" width="39.57" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="311.75" y="3036.38" class="m-label t-edge" text-anchor="middle">Hired</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="434.17" y="3016.78" width="78.84" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="473.59" y="3027.93" class="m-label t-edge" text-anchor="middle">Not Selected</text>
+    </g>
+  </g>
+</svg>

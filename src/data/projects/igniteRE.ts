@@ -346,14 +346,14 @@ export const igniteRE: Project = {
         name: "Wireframes",
         caption: `Low-fidelity structure of key flows. Caption: ${TBA}`,
         embedUrl:
-          "https://embed.figma.com/design/3qDLdYWBGQzjz4oRwhxstV/IgniteRE-Wireframes?node-id=0-1&embed-host=share",
+          "https://embed.figma.com/design/3qDLdYWBGQzjz4oRwhxstV/IgniteRE-Wireframes?node-id=0-1&embed-host=share&hide-ui=1",
         fullWidth: true,
       },
       {
         name: "Design system",
         caption: `Components, styles, and locked brand elements. Caption: ${TBA}`,
         embedUrl:
-          "https://embed.figma.com/design/obsX0zXAmKRFx3roBzBFmH/IgniteRE-DS?node-id=0-1&embed-host=share",
+          "https://embed.figma.com/design/obsX0zXAmKRFx3roBzBFmH/IgniteRE-DS?node-id=0-1&embed-host=share&hide-ui=1",
         fullWidth: true,
       },
     ],
